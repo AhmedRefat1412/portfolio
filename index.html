@@ -5,53 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmed Refat | Data Engineer Portfolio</title>
 
-  <!-- Google Font -->
+  <!-- Fonts (4 أوزان بس عشان التحميل يبقى أخف) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="https://cdn.simpleicons.org">
 
   <style>
     /* =========================================================
        1) COLORS & VARIABLES  (غيّر الألوان من هنا بس)
-       الألوان دلوقتي Pastel هادية بدل النيون
        ========================================================= */
     :root {
-      --bg: #0a0d16;                          /* الخلفية الأساسية (Deep Ink) */
-      --panel: rgba(21, 26, 44, 0.58);        /* الكروت الزجاجية */
-      --panel-solid: #131829;                 /* منيو الموبايل */
-      --line: rgba(255, 255, 255, 0.08);      /* الحدود */
-      --text: #eef0f8;
-      --muted: #9aa3bf;
-      --a: #8fb4ff;                           /* Soft Sky */
-      --b: #b3a1ff;                           /* Soft Lavender */
-      --c: #f2a7c8;                           /* Soft Rose */
-      --success: #5fd6a4;
-      --on-grad: #0c1020;                     /* لون النص فوق الجرادينت */
+      --bg: #070a1c;
+      /* الباك جراوند: طبقات Gradient ثابتة (من غير أنيميشن عشان السرعة) */
+      --bgimg:
+        radial-gradient(900px 600px at 8% -5%, rgba(129, 89, 255, 0.40), transparent 60%),
+        radial-gradient(800px 560px at 100% 8%, rgba(58, 169, 255, 0.30), transparent 60%),
+        radial-gradient(900px 700px at 70% 105%, rgba(242, 87, 159, 0.24), transparent 60%),
+        linear-gradient(180deg, #070a1c 0%, #0b1030 50%, #080b20 100%);
+      --panel: linear-gradient(160deg, rgba(30, 38, 92, 0.88), rgba(13, 17, 46, 0.92));  /* لون الكروت */
+      --panel-solid: #0f1433;
+      --line: rgba(140, 160, 255, 0.18);
+      --text: #f6f8ff;
+      --muted: #b2bbe0;
+      --a: #3aa9ff;                           /* Azure */
+      --b: #8159ff;                           /* Violet */
+      --c: #f2579f;                           /* Pink */
+      --success: #3fe3a0;
+      --on-grad: #070a1c;                     /* لون النص فوق الجرادينت */
       --grad: linear-gradient(110deg, var(--a), var(--b) 55%, var(--c));
-      --shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
-      --tag-light: 74%;                       /* إضاءة ألوان التاجز */
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      --tag-light: 72%;
       --nav-height: 74px;
     }
 
     /* Light Mode */
     body.light-mode {
-      --bg: #f4f5fb;
-      --panel: rgba(255, 255, 255, 0.8);
+      --bg: #f3f5ff;
+      --bgimg:
+        radial-gradient(900px 600px at 8% -5%, rgba(129, 89, 255, 0.22), transparent 60%),
+        radial-gradient(800px 560px at 100% 8%, rgba(58, 169, 255, 0.2), transparent 60%),
+        radial-gradient(900px 700px at 70% 105%, rgba(242, 87, 159, 0.14), transparent 60%),
+        linear-gradient(180deg, #f6f7ff, #eaeefc);
+      --panel: linear-gradient(160deg, #ffffff, #f2f4ff);
       --panel-solid: #ffffff;
-      --line: rgba(30, 40, 90, 0.1);
-      --text: #141a33;
-      --muted: #5b6482;
-      --a: #4b78d6;
-      --b: #7461d6;
-      --c: #c76a9c;
-      --success: #13a46f;
+      --line: rgba(40, 60, 140, 0.16);
+      --text: #101636;
+      --muted: #4d5780;
+      --a: #0d7fe6;
+      --b: #6a3df0;
+      --c: #d6307f;
+      --success: #0fa468;
       --on-grad: #ffffff;
-      --shadow: 0 20px 50px rgba(40, 50, 110, 0.12);
-      --tag-light: 38%;
+      --shadow: 0 10px 28px rgba(40, 60, 140, 0.12);
+      --tag-light: 40%;
     }
-
-    /* لازم عشان نقدر نحرك زاوية البوردر والحلقة */
-    @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
     /* =========================================================
        2) RESET & BASE
@@ -65,18 +74,8 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
     }
-
-    /* حبيبات خفيفة فوق الصفحة بتدي ملمس فخم */
-    body::after {
-      content: "";
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 3;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    body.light-mode::after { opacity: 0.03; }
+    body.no-scroll { overflow: hidden; }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
@@ -84,165 +83,96 @@
     button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
     .ico { width: 18px; height: 18px; flex-shrink: 0; }
 
-    .container { width: min(calc(100% - 32px), 1180px); margin: 0 auto; position: relative; z-index: 2; }
+    .container { width: min(calc(100% - 32px), 1200px); margin: 0 auto; position: relative; z-index: 2; }
     .section { padding: 110px 0; position: relative; }
 
-    /* نص بتدرج لوني */
-    .grad-text {
-      background: var(--grad);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shine 7s linear infinite;
-    }
-    @keyframes shine { to { background-position: 200% center; } }
+    /* نص بتدرج لوني (ثابت من غير أنيميشن = أسرع) */
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    .section-label {
-      display: inline-flex; align-items: center; gap: 12px;
-      color: var(--a);
-      text-transform: uppercase; letter-spacing: 0.26em;
-      font-size: 12px; font-weight: 600; margin-bottom: 14px;
-    }
-    .section-label::before { content: ""; width: 34px; height: 2px; border-radius: 9px; background: var(--grad); }
-
+    .section-label { display: inline-flex; align-items: center; gap: 12px; color: var(--a); text-transform: uppercase; letter-spacing: 0.26em; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    .section-label::before { content: ""; width: 34px; height: 3px; border-radius: 9px; background: var(--grad); }
     .section-title { font-size: clamp(36px, 5.2vw, 62px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 26px; }
 
     /* =========================================================
-       3) BACKGROUND (Aurora هادي + شبكة + توهج الماوس)
+       3) BACKGROUND (طبقة واحدة ثابتة)
        ========================================================= */
-    .bg-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-
-    .bg-aurora i {
-      position: absolute; border-radius: 50%;
-      filter: blur(120px);
-      animation: drift 22s ease-in-out infinite alternate;
-    }
-    .bg-aurora i:nth-child(1) { width: 560px; height: 560px; background: var(--b); opacity: 0.26; top: -180px; left: -140px; }
-    .bg-aurora i:nth-child(2) { width: 480px; height: 480px; background: var(--a); opacity: 0.2; top: 38%; right: -160px; animation-delay: -8s; }
-    .bg-aurora i:nth-child(3) { width: 460px; height: 460px; background: var(--c); opacity: 0.14; bottom: -170px; left: 30%; animation-delay: -14s; }
-    body.light-mode .bg-aurora i { opacity: 0.16; }
-
-    @keyframes drift { to { transform: translate(80px, 60px) scale(1.16); } }
-
-    .bg-aurora::after {
+    .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bgimg); }
+    .bg::after {
       content: ""; position: absolute; inset: 0;
       background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at 50% 22%, #000 5%, transparent 68%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 22%, #000 5%, transparent 68%);
-      opacity: 0.6;
+        linear-gradient(rgba(150, 170, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 170, 255, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
     }
+    body.light-mode .bg::after { opacity: 0.6; }
 
-    .cursor-glow {
-      position: fixed; width: 380px; height: 380px; border-radius: 50%;
-      pointer-events: none; z-index: 1;
-      background: radial-gradient(circle, rgba(179, 161, 255, 0.13), transparent 65%);
-      transform: translate(-50%, -50%);
-    }
-
-    #scrollBar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 2000; }
+    /* شريط تقدم السكرول (transform = سريع) */
+    #scrollBar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--grad); z-index: 2000; transform: scaleX(0); transform-origin: 0 50%; }
 
     /* =========================================================
-       4) GLASS CARD (الكلاس المشترك لكل الكروت)
+       4) GLASS CARD (من غير blur عشان السرعة)
        ========================================================= */
-    .glass {
-      position: relative;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    /* ضوء ناعم بيتبع الماوس جوه الكارت */
-    .glass::before {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(179, 161, 255, 0.13), transparent 45%);
-      opacity: 0; transition: opacity 0.3s; pointer-events: none;
-    }
-    .glass:hover::before { opacity: 1; }
+    .glass { position: relative; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
 
     /* =========================================================
        5) TOOL ICONS  (أيقونات الأدوات)
-       - <i class="ti i-xxx">  = أيقونة براند (من CDN) على خلفية بيضاء
-       - <svg class="ti g">    = أيقونة رسم بسيطة بلون الصف
+       - <i class="ti i-xxx">  = لوجو (بيتحمل بعد ما الصفحة تخلص تحميل)
+       - <svg class="ti g">    = أيقونة رسم بلون الصف
        ========================================================= */
     .ti { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; display: inline-block; }
-
-    i.ti { background: #fff center / 66% no-repeat; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
-
+    i.ti { background: #fff center / 66% no-repeat; }
     svg.ti.g {
       padding: 4px;
-      background: hsl(var(--h, 255) 60% 65% / 0.14);
-      color: hsl(var(--h, 255) 70% var(--tag-light));
-      fill: none; stroke: currentColor; stroke-width: 1.8;
-      stroke-linecap: round; stroke-linejoin: round;
+      background: hsl(var(--h, 255) 80% 62% / 0.22);
+      color: hsl(var(--h, 255) 90% var(--tag-light));
+      fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
     }
 
-    /* Devicon (ملونة) */
-    .i-spark    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachespark/apachespark-original.svg); }
-    .i-airflow  { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg); }
-    .i-kafka    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg); }
-    .i-postgres { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg); }
-    .i-mysql    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg); }
-    .i-mongo    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg); }
-    .i-mssql    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg); }
-    .i-python   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg); }
-    .i-java     { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg); }
-    .i-csharp   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg); }
-    .i-aws      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg); }
-    .i-azure    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg); }
-    .i-adf      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredatafactory/azuredatafactory-original.svg); }
-    .i-docker   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg); }
-    .i-git      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg); }
-    .i-linux    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg); }
-    .i-grafana  { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg); }
-    /* Simple Icons */
-    .i-snowflake   { background-image: url(https://cdn.simpleicons.org/snowflake/29B5E8); }
-    .i-databricks  { background-image: url(https://cdn.simpleicons.org/databricks/F2674F); }
+    /* اللوجوهات بتتفعّل بعد الـ load (الكلاس icons-on بيتضاف من الـ JS) */
+    .icons-on .i-spark    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachespark/apachespark-original.svg); }
+    .icons-on .i-airflow  { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg); }
+    .icons-on .i-kafka    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg); }
+    .icons-on .i-postgres { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg); }
+    .icons-on .i-mysql    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg); }
+    .icons-on .i-mongo    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg); }
+    .icons-on .i-mssql    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg); }
+    .icons-on .i-python   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg); }
+    .icons-on .i-java     { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg); }
+    .icons-on .i-csharp   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg); }
+    .icons-on .i-aws      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg); }
+    .icons-on .i-azure    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg); }
+    .icons-on .i-adf      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredatafactory/azuredatafactory-original.svg); }
+    .icons-on .i-docker   { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg); }
+    .icons-on .i-git      { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg); }
+    .icons-on .i-linux    { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg); }
+    .icons-on .i-grafana  { background-image: url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg); }
+    .icons-on .i-snowflake  { background-image: url(https://cdn.simpleicons.org/snowflake/29B5E8); }
+    .icons-on .i-databricks { background-image: url(https://cdn.simpleicons.org/databricks/F2674F); }
 
     /* =========================================================
-       6) HEADER (كبسولة عايمة)
+       6) HEADER
        ========================================================= */
     .header { position: fixed; top: 14px; left: 0; right: 0; z-index: 1000; }
-
-    .nav {
-      height: var(--nav-height); padding: 0 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      border-radius: 999px; position: relative;
-      background: var(--panel); border: 1px solid var(--line);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
-    }
+    .nav { height: var(--nav-height); padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 999px; position: relative; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
 
     .brand { font-weight: 800; font-size: 22px; }
     .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     .nav-links { display: flex; gap: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-    .nav-links a { padding: 9px 13px; border-radius: 999px; transition: 0.25s; }
+    .nav-links a { padding: 9px 13px; border-radius: 999px; transition: 0.2s; }
     .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--text); background: rgba(179, 161, 255, 0.16); }
+    .nav-links a.active { color: #fff; background: var(--grad); }
+    body.light-mode .nav-links a.active { color: #fff; }
 
     .nav-actions { display: flex; align-items: center; gap: 12px; }
 
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 9px 14px; border-radius: 999px; width: fit-content;
-      border: 1px solid rgba(95, 214, 164, 0.28); background: rgba(95, 214, 164, 0.08);
-      font-size: 12px; color: var(--success); text-transform: uppercase; letter-spacing: 0.08em;
-    }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 1.8s infinite; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(95, 214, 164, 0.55); }
-      70% { box-shadow: 0 0 0 9px rgba(95, 214, 164, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(95, 214, 164, 0); }
-    }
+    .status-pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 999px; width: fit-content; border: 1px solid rgba(63, 227, 160, 0.4); background: rgba(63, 227, 160, 0.12); font-size: 12px; color: var(--success); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: blink 1.6s infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
 
     .theme-wrap { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .theme-toggle { width: 54px; height: 28px; border-radius: 999px; border: 1px solid var(--line); background: rgba(179, 161, 255, 0.1); position: relative; flex-shrink: 0; }
-    .theme-toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--grad); transition: 0.3s; }
+    .theme-toggle { width: 54px; height: 28px; border-radius: 999px; border: 1px solid var(--line); background: rgba(129, 89, 255, 0.2); position: relative; flex-shrink: 0; }
+    .theme-toggle::after { content: ""; position: absolute; top: 3px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--grad); transition: transform 0.3s; }
     body.light-mode .theme-toggle::after { transform: translateX(25px); }
 
     .menu-btn { display: none; font-size: 26px; }
@@ -252,82 +182,43 @@
        7) HERO
        ========================================================= */
     .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 0 80px; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; width: min(calc(100% - 32px), 1180px); margin: 0 auto; position: relative; z-index: 2; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; width: min(calc(100% - 32px), 1200px); margin: 0 auto; position: relative; z-index: 2; }
 
-    .hero-copy small { display: inline-block; margin-bottom: 18px; font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--a); font-weight: 600; }
+    .hero-copy small { display: inline-block; margin-bottom: 18px; font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--a); font-weight: 700; }
     .hero-name { font-size: clamp(58px, 9vw, 116px); line-height: 0.9; letter-spacing: -0.065em; font-weight: 800; margin-bottom: 14px; }
     .hero-name span { display: block; }
-    .hero-role { font-size: clamp(22px, 3.4vw, 32px); min-height: 42px; margin-bottom: 20px; font-weight: 500; }
+    .hero-role { font-size: clamp(22px, 3.4vw, 32px); min-height: 42px; margin-bottom: 20px; font-weight: 600; }
     .hero-text { color: var(--muted); line-height: 1.95; font-size: 18px; max-width: 600px; margin-bottom: 30px; }
     .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .btn {
-      position: relative; overflow: hidden;
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 15px 24px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--panel);
-      text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; font-weight: 700;
-      transition: 0.3s;
-    }
-    .btn:hover { transform: translateY(-4px); border-color: var(--a); box-shadow: 0 14px 30px rgba(143, 180, 255, 0.16); }
-    .btn-primary { background: var(--grad); color: var(--on-grad); border-color: transparent; box-shadow: 0 12px 30px rgba(179, 161, 255, 0.28); }
-    /* لمعة بتعدي على الزرار */
-    .btn-primary::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-      transform: translateX(-120%); transition: transform 0.7s;
-    }
-    .btn-primary:hover::after { transform: translateX(120%); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; font-weight: 700; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+    .btn:hover { transform: translateY(-4px); border-color: var(--a); box-shadow: 0 12px 26px rgba(58, 169, 255, 0.28); }
+    .btn-primary { background: var(--grad); color: var(--on-grad); border-color: transparent; box-shadow: 0 12px 28px rgba(129, 89, 255, 0.4); }
 
-    /* الصورة الشخصية + الحلقة الدوارة */
-    .hero-photo {
-      position: relative; width: min(380px, 80vw); aspect-ratio: 1; margin: 0 auto;
-      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.2s ease-out;
-    }
-    .hero-photo::before {
-      content: ""; position: absolute; inset: -6px; border-radius: 50%;
-      background: conic-gradient(from var(--ang), var(--a), var(--b), var(--c), var(--a));
-      animation: spin 8s linear infinite;
-    }
-    .hero-photo::after { content: ""; position: absolute; inset: -30px; border-radius: 50%; background: var(--grad); opacity: 0.16; filter: blur(46px); z-index: -1; }
-    @keyframes spin { to { --ang: 360deg; } }
+    /* الصورة الشخصية + الحلقة (بتلف بـ transform = سريعة) */
+    .hero-photo { position: relative; width: min(380px, 80vw); aspect-ratio: 1; margin: 0 auto; isolation: isolate; }
+    .hero-photo::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(var(--a), var(--b), var(--c), var(--a)); animation: rotate 9s linear infinite; z-index: -1; }
+    .hero-photo::after { content: ""; position: absolute; inset: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(129, 89, 255, 0.5), transparent 65%); z-index: -2; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 8px solid var(--bg); }
 
-    .hero-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 8px solid var(--bg); }
-
-    /* شارات عايمة حوالين الصورة */
-    .float-chip {
-      position: absolute; z-index: 3; padding: 10px 16px; border-radius: 14px;
-      font-size: 13px; font-weight: 600;
-      background: var(--panel); border: 1px solid var(--line);
-      backdrop-filter: blur(14px); box-shadow: var(--shadow);
-      animation: bob 5s ease-in-out infinite;
-    }
+    .float-chip { position: absolute; z-index: 3; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 700; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); animation: bob 5s ease-in-out infinite; }
     .chip-1 { top: 6%; left: -8%; }
     .chip-2 { top: 50%; right: -12%; animation-delay: -1.5s; }
     .chip-3 { bottom: 4%; left: -2%; animation-delay: -3s; }
     @keyframes bob { 50% { transform: translateY(-12px); } }
 
-    /* مؤشر السكرول */
-    .scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid var(--muted); border-radius: 14px; opacity: 0.55; }
+    .scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid var(--muted); border-radius: 14px; opacity: 0.6; }
     .scroll-hint::after { content: ""; position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px; background: var(--a); animation: wheel 1.8s infinite; }
     @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
     /* =========================================================
-       8) MARQUEE (شريط الأدوات المتحرك)
+       8) MARQUEE
        ========================================================= */
-    .marquee {
-      --h: 255;
-      overflow: hidden; padding: 20px 0;
-      border-block: 1px solid var(--line); background: var(--panel);
-      backdrop-filter: blur(10px);
-      position: relative; z-index: 2;
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    }
-    .marquee-track { display: flex; gap: 52px; width: max-content; font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; animation: marquee 45s linear infinite; }
+    .marquee { --h: 255; overflow: hidden; padding: 20px 0; border-block: 1px solid var(--line); background: var(--panel); position: relative; z-index: 2; contain: layout paint; }
+    .marquee-track { display: flex; gap: 52px; width: max-content; font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; animation: marquee 45s linear infinite; will-change: transform; }
     .marquee-track span { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-    .marquee-track span::before { content: "✦"; color: var(--b); margin-right: 40px; opacity: 0.7; }
+    .marquee-track span::before { content: "✦"; color: var(--c); margin-right: 40px; }
     .marquee-track .ti { width: 30px; height: 30px; }
     @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -336,9 +227,8 @@
        ========================================================= */
     .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
     .about-text { color: var(--muted); font-size: 18px; line-height: 1.95; }
-
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .stat-box { border-radius: 24px; padding: 28px; transition: 0.3s; }
+    .stat-box { border-radius: 24px; padding: 28px; transition: transform 0.25s; }
     .stat-box:hover { transform: translateY(-6px); }
     .stat-number { font-size: 58px; font-weight: 800; line-height: 0.95; margin-bottom: 10px; }
     .stat-label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; }
@@ -347,31 +237,23 @@
        10) SKILLS (كل صف له لون من --h)
        ========================================================= */
     .skill-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .skill-row { padding: 28px 26px 26px; border-radius: 26px; transition: 0.3s; }
-    .skill-row:hover { transform: translateY(-5px); border-color: hsl(var(--h) 60% 65% / 0.35); }
+    .skill-row { padding: 28px 26px 26px; border-radius: 26px; transition: transform 0.25s, border-color 0.25s; }
+    .skill-row:hover { transform: translateY(-5px); border-color: hsl(var(--h) 85% 62% / 0.6); }
     .skill-row.wide { grid-column: 1 / -1; }
-    /* خط صغير ملون فوق الكارت */
-    .skill-row::after { content: ""; position: absolute; left: 26px; top: 0; width: 56px; height: 3px; border-radius: 0 0 6px 6px; background: hsl(var(--h) 65% 68%); }
+    .skill-row::after { content: ""; position: absolute; left: 26px; top: 0; width: 64px; height: 4px; border-radius: 0 0 6px 6px; background: hsl(var(--h) 90% 62%); }
 
-    .skill-row-title { display: flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 13px; margin-bottom: 18px; color: hsl(var(--h) 65% var(--tag-light)); }
-    .skill-row-icon { font-size: 20px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: hsl(var(--h) 60% 65% / 0.14); }
+    .skill-row-title { display: flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 13px; margin-bottom: 18px; color: hsl(var(--h) 95% var(--tag-light)); }
+    .skill-row-icon { font-size: 20px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: hsl(var(--h) 85% 62% / 0.2); }
 
     .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-tag {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 7px 15px 7px 8px; font-size: 14px; border-radius: 999px;
-      border: 1px solid hsl(var(--h) 60% 65% / 0.25);
-      background: hsl(var(--h) 60% 65% / 0.08);
-      color: var(--text);
-      transition: 0.25s;
-    }
-    .skill-tag:hover { background: hsl(var(--h) 60% 65% / 0.2); border-color: hsl(var(--h) 60% 65% / 0.5); transform: translateY(-3px); }
+    .skill-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px 7px 8px; font-size: 14px; font-weight: 500; border-radius: 999px; border: 1px solid hsl(var(--h) 85% 62% / 0.4); background: hsl(var(--h) 85% 62% / 0.13); color: var(--text); transition: transform 0.2s, background 0.2s; }
+    .skill-tag:hover { background: hsl(var(--h) 85% 62% / 0.28); transform: translateY(-3px); }
 
     /* =========================================================
        11) EDUCATION
        ========================================================= */
     .education-card { padding: 38px; border-radius: 30px; overflow: hidden; }
-    .education-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--grad); }
+    .education-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--grad); }
     .education-degree { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin-bottom: 14px; }
     .education-university, .education-date { color: var(--muted); font-size: 18px; line-height: 1.9; }
     .education-date strong { color: var(--text); font-weight: 600; }
@@ -381,111 +263,88 @@
        ========================================================= */
     .projects-grid { display: grid; gap: 34px; }
 
-    .project-card { display: grid; grid-template-columns: 1.05fr 1fr; border-radius: 32px; overflow: hidden; }
-    /* الرفع عند الهوفر بـ translate عشان ميتعارضش مع الأنيميشن */
-    .project-card.fade-up { transition: opacity 0.8s ease, transform 0.8s ease, translate 0.35s ease, box-shadow 0.35s ease; }
-    .project-card:hover { translate: 0 -8px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 0 0 60px rgba(179, 161, 255, 0.12); }
-
-    /* بوردر متدرج بيلف لما تقف على الكارت */
-    .project-card::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-      background: conic-gradient(from var(--ang), var(--a), var(--b), var(--c), var(--a));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      opacity: 0; transition: 0.4s; animation: spin 6s linear infinite; pointer-events: none;
-    }
-    .project-card:hover::after { opacity: 0.9; }
-
+    /* السلايدر واخد مساحة أكبر (1.35fr) عشان الصور تبان أكبر */
+    .project-card { display: grid; grid-template-columns: 1.35fr 1fr; border-radius: 32px; overflow: hidden; }
+    .project-card.fade-up { transition: opacity 0.7s ease, transform 0.7s ease, translate 0.25s ease, border-color 0.25s, box-shadow 0.25s; }
+    .project-card:hover { translate: 0 -6px; border-color: hsl(255 90% 70% / 0.7); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(129, 89, 255, 0.4); }
     .project-card:nth-child(even) .project-slider { order: 2; border-right: 0; border-left: 1px solid var(--line); }
 
     /* السلايدر (شكل نافذة متصفح) */
-    .project-slider {
-      position: relative; min-height: 360px; overflow: hidden;
-      border-right: 1px solid var(--line);
-      background: linear-gradient(135deg, rgba(10, 13, 28, 0.97), rgba(24, 22, 52, 0.92));
-    }
-    .slider-chrome { position: absolute; top: 0; left: 0; right: 0; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.08); z-index: 4; }
+    .project-slider { position: relative; min-height: 440px; overflow: hidden; border-right: 1px solid var(--line); background: linear-gradient(135deg, #0a0e26, #171a45); }
+    .slider-chrome { position: absolute; top: 0; left: 0; right: 0; height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; background: rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 4; }
     .slider-chrome .dots { display: flex; gap: 7px; }
     .slider-chrome .dots i { width: 10px; height: 10px; border-radius: 50%; }
-    .slider-chrome .dots i:nth-child(1) { background: #ff7b7b99; }
-    .slider-chrome .dots i:nth-child(2) { background: #ffd47a99; }
-    .slider-chrome .dots i:nth-child(3) { background: #6fdcab99; }
-    .slide-count { font-size: 12px; letter-spacing: 0.1em; color: #b9bfd8; }
+    .slider-chrome .dots i:nth-child(1) { background: #ff6b6b; }
+    .slider-chrome .dots i:nth-child(2) { background: #ffd166; }
+    .slider-chrome .dots i:nth-child(3) { background: #3fe3a0; }
+    .chrome-right { display: flex; align-items: center; gap: 10px; }
+    .slide-count { font-size: 12px; letter-spacing: 0.1em; color: #c9d0f2; }
+    .expand-btn { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; color: #fff; background: rgba(255, 255, 255, 0.1); transition: 0.2s; }
+    .expand-btn:hover { background: var(--grad); color: var(--on-grad); }
 
-    .project-slides { display: flex; height: 100%; transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
-    .project-slide { min-width: 100%; height: 100%; padding: 50px 18px 36px; }
-    .project-image { width: 100%; height: 100%; object-fit: contain; }
+    .project-slides { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
+    .project-slide { min-width: 100%; height: 100%; padding: 46px 10px 30px; }
+    .project-image { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .project-image:not([src]) { visibility: hidden; }
 
-    .slider-btn { position: absolute; top: 52%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(10, 12, 28, 0.75); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; z-index: 5; backdrop-filter: blur(8px); transition: 0.25s; }
+    .slider-btn { position: absolute; top: 52%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(8, 10, 30, 0.8); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; z-index: 5; transition: 0.2s; }
     .slider-btn:hover { background: var(--a); color: var(--on-grad); }
-    .slider-btn.prev { left: 12px; }
-    .slider-btn.next { right: 12px; }
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
 
-    .slider-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
-    .slider-dot { width: 9px; height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.3); transition: 0.3s; }
+    .slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+    .slider-dot { width: 9px; height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.35); transition: 0.25s; }
     .slider-dot.active { width: 26px; background: var(--a); }
 
-    /* محتوى المشروع */
     .project-body { padding: 34px; display: flex; flex-direction: column; }
     .project-index { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
     .project-title { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; margin-bottom: 8px; }
-    .project-subtitle { color: var(--a); font-size: 14px; letter-spacing: 0.06em; margin-bottom: 16px; }
+    .project-subtitle { color: var(--a); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 16px; }
     .project-text { color: var(--muted); line-height: 1.85; font-size: 16px; margin-bottom: 20px; }
 
     .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .project-tags span { font-size: 12px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(179, 161, 255, 0.25); color: var(--b); background: rgba(179, 161, 255, 0.07); }
-    body:not(.light-mode) .project-tags span { color: #c9c0ff; }
+    .project-tags span { font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(129, 89, 255, 0.5); color: #d6ccff; background: rgba(129, 89, 255, 0.18); }
+    body.light-mode .project-tags span { color: var(--b); background: rgba(106, 61, 240, 0.1); border-color: rgba(106, 61, 240, 0.35); }
 
-    .project-status {
-      margin-top: auto; align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 26px; border-radius: 999px;
-      font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;
-      border: 1px solid rgba(143, 180, 255, 0.35); color: var(--a); background: rgba(143, 180, 255, 0.08);
-      transition: 0.3s;
-    }
-    .repo-arrow { transition: 0.3s; }
-    .project-status:hover { background: var(--grad); color: var(--on-grad); border-color: transparent; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(179, 161, 255, 0.3); }
+    .project-status { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; border: 1px solid var(--a); color: var(--a); background: rgba(58, 169, 255, 0.12); transition: 0.25s; }
+    .repo-arrow { transition: transform 0.25s; }
+    .project-status:hover { background: var(--grad); color: var(--on-grad); border-color: transparent; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(129, 89, 255, 0.45); }
     .project-status:hover .repo-arrow { transform: translateX(5px); }
 
     /* =========================================================
        13) EXPERIENCE TIMELINE
        ========================================================= */
     .timeline { position: relative; display: grid; gap: 22px; padding-left: 34px; }
-    .timeline::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--a), var(--b), transparent); }
-
-    .timeline-item { padding: 28px 30px; border-radius: 26px; transition: 0.3s; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; background: linear-gradient(var(--a), var(--b), var(--c)); border-radius: 3px; }
+    .timeline-item { padding: 28px 30px; border-radius: 26px; transition: transform 0.25s; }
     .timeline-item:hover { transform: translateX(8px); }
-    .timeline-item::after { content: ""; position: absolute; left: -33px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--a); box-shadow: 0 0 16px var(--a); }
-
-    .timeline-date { color: var(--a); text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .timeline-item::after { content: ""; position: absolute; left: -34px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--a); }
+    .timeline-date { color: var(--a); text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
     .timeline-role { font-size: clamp(22px, 2.6vw, 28px); margin-bottom: 4px; }
     .timeline-company { color: var(--muted); font-size: 17px; margin-bottom: 14px; }
     .timeline-list li { color: var(--muted); line-height: 1.8; padding-left: 22px; position: relative; margin-bottom: 6px; }
-    .timeline-list li::before { content: "▹"; position: absolute; left: 0; color: var(--a); }
+    .timeline-list li::before { content: "▹"; position: absolute; left: 0; color: var(--c); }
 
     /* =========================================================
        14) CERTIFICATIONS
        ========================================================= */
     .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .cert-card { padding: 24px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: 0.3s; }
-    .cert-card:hover { transform: translateY(-8px); border-color: rgba(179, 161, 255, 0.35); }
+    .cert-card { padding: 24px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.25s, border-color 0.25s; }
+    .cert-card:hover { transform: translateY(-8px); border-color: var(--b); }
     .cert-title { font-size: 20px; line-height: 1.3; margin-bottom: 8px; }
     .cert-meta { color: var(--muted); font-size: 14px; }
-
     .cert-thumbnail { position: relative; display: block; height: 150px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
-    .cert-thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-    .cert-card:hover .cert-thumbnail img { transform: scale(1.08); }
-
-    .cert-link-arrow { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 12, 28, 0.88); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); transition: 0.3s; }
+    .cert-thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .cert-card:hover .cert-thumbnail img { transform: scale(1.07); }
+    .cert-link-arrow { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(8, 10, 30, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); transition: 0.25s; }
     .cert-card:hover .cert-link-arrow { background: var(--grad); color: var(--on-grad); transform: rotate(-12deg) scale(1.1); }
 
     /* =========================================================
        15) CONTACT
        ========================================================= */
     .contact-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .contact-box { display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 24px; transition: 0.3s; }
-    .contact-box:hover { transform: translateY(-6px); border-color: rgba(143, 180, 255, 0.4); }
+    .contact-box { display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 24px; transition: transform 0.25s, border-color 0.25s; }
+    .contact-box:hover { transform: translateY(-6px); border-color: var(--a); }
     .contact-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--grad); color: var(--on-grad); font-weight: 800; font-size: 18px; }
     .contact-box strong { display: block; font-size: 17px; margin-bottom: 3px; }
     .contact-box span { color: var(--muted); font-size: 15px; word-break: break-word; }
@@ -494,16 +353,33 @@
        16) FOOTER
        ========================================================= */
     .footer { padding: 28px 0 36px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
-    .back-top { color: var(--a); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; }
+    .back-top { color: var(--a); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 700; }
 
     /* =========================================================
-       17) SCROLL REVEAL ANIMATION
+       17) LIGHTBOX (عرض الصورة فول سكرين)
        ========================================================= */
-    .fade-up { opacity: 0; transform: translateY(28px); transition: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .lightbox { position: fixed; inset: 0; z-index: 3000; display: none; background: rgba(4, 6, 20, 0.97); }
+    .lightbox.open { display: block; }
+    .lb-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 56px 8px 56px; touch-action: pan-y; }
+    .lb-img { max-width: calc(100vw - 16px); max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); object-fit: contain; background: #fff; border-radius: 10px; cursor: zoom-in; transition: transform 0.25s ease; user-select: none; -webkit-user-drag: none; }
+    .lb-img.zoom { transform: scale(2.2); cursor: zoom-out; }
+    .lb-close, .lb-nav { position: absolute; z-index: 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); transition: 0.2s; }
+    .lb-close:hover, .lb-nav:hover { background: var(--grad); color: var(--on-grad); }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lb-caption { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; text-align: center; font-size: 14px; color: #d3d9f6; padding: 0 70px; pointer-events: none; }
+    .lb-caption b { color: #fff; font-weight: 600; }
+
+    /* =========================================================
+       18) SCROLL REVEAL ANIMATION
+       ========================================================= */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-up.show { opacity: 1; transform: none; }
 
     /* =========================================================
-       18) RESPONSIVE
+       19) RESPONSIVE
        ========================================================= */
     @media (max-width: 1000px) {
       .hero-grid, .about-grid, .project-card { grid-template-columns: 1fr; }
@@ -538,11 +414,12 @@
       .project-body { padding: 24px; }
       .float-chip { display: none; }
       .timeline { padding-left: 28px; }
-      .timeline-item::after { left: -27px; }
+      .timeline-item::after { left: -28px; }
       .footer { flex-direction: column; }
+      .lb-nav { width: 40px; height: 40px; }
+      .lb-caption { padding: 0 56px; font-size: 12px; }
     }
 
-    /* لو الجهاز مفعّل تقليل الحركة */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
     }
@@ -583,9 +460,17 @@
   </svg>
 
   <!-- BACKGROUND -->
+  <div class="bg"></div>
   <div id="scrollBar"></div>
-  <div class="bg-aurora"><i></i><i></i><i></i></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ===================== LIGHTBOX (عرض الصورة فول سكرين) ===================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">&#10094;</button>
+    <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt="" draggable="false"></div>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">&#10095;</button>
+    <div class="lb-caption"><b id="lbTitle"></b> — <span id="lbAlt"></span> · <span id="lbCount"></span></div>
+  </div>
 
   <!-- ===================== HEADER ===================== -->
   <header class="header">
@@ -654,13 +539,13 @@
           </div>
         </div>
 
-        <!-- الصورة -->
+        <!-- الصورة (بتتحمل بأولوية عالية لأنها أول حاجة بتظهر) -->
         <div class="hero-photo-wrap fade-up">
-          <div class="hero-photo" id="heroPhoto">
+          <div class="hero-photo">
             <span class="float-chip chip-1">⚡ PySpark</span>
             <span class="float-chip chip-2">☁️ AWS · Azure</span>
             <span class="float-chip chip-3">🔷 Fabric</span>
-            <img src="Ahmed2.png" alt="Ahmed Refat Photo" />
+            <img src="Ahmed2.png" alt="Ahmed Refat Photo" width="380" height="380" fetchpriority="high" decoding="async" />
           </div>
         </div>
 
@@ -727,7 +612,7 @@
         <div class="skill-blocks">
 
           <!-- Data Engineering -->
-          <div class="skill-row glass" style="--h:215">
+          <div class="skill-row glass" style="--h:210">
             <h3 class="skill-row-title"><span class="skill-row-icon">⚙️</span> Data Engineering</h3>
             <div class="skill-tags">
               <span class="skill-tag"><i class="ti i-spark"></i>Apache Spark</span>
@@ -752,7 +637,7 @@
           </div>
 
           <!-- Programming -->
-          <div class="skill-row glass" style="--h:165">
+          <div class="skill-row glass" style="--h:160">
             <h3 class="skill-row-title"><span class="skill-row-icon">💻</span> Programming</h3>
             <div class="skill-tags">
               <span class="skill-tag"><i class="ti i-python"></i>Python</span>
@@ -834,7 +719,10 @@
       </div>
     </section>
 
-    <!-- ===================== PROJECTS ===================== -->
+    <!-- ===================== PROJECTS =====================
+      ملاحظة السرعة: أول صورة في كل مشروع بتتحمل عادي (lazy)،
+      باقي الصور مكتوبة data-src وبتتحمل لما السلايدر يقرب من الشاشة.
+      عشان تضيف صورة جديدة انسخ سطر <img data-src="..."> -->
     <section class="section" id="projects">
       <div class="container">
         <div class="fade-up">
@@ -847,11 +735,11 @@
           <!-- Project 01 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="telecom_streem.png" alt="Project Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="photo.png" alt="Project Dashboard" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="photo.png" alt="Project Dashboard" decoding="async"></div>
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -881,7 +769,7 @@
           <!-- Project 02 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="EnergySentinel.png" alt="Project Architecture" loading="lazy" decoding="async"></div>
@@ -913,13 +801,13 @@
           <!-- Project 03 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="Financial/Financial_Artecture.png" alt="Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="Financial/Financial_Dashboard.png" alt="Dashboard" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="Financial/Financial_DAG_RUN.png" alt="DAG Run" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="Financial/Financial_Data_Warehouse.png" alt="Data Warehouse" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="Financial/Financial_Dashboard.png" alt="Dashboard" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="Financial/Financial_DAG_RUN.png" alt="DAG Run" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="Financial/Financial_Data_Warehouse.png" alt="Data Warehouse" decoding="async"></div>
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -948,13 +836,13 @@
           <!-- Project 04 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="nyc _traffic articture.png" alt="Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="nyc _traffic Dashbord.png" alt="Dashboard" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="nyc _traffic DAG Run.png" alt="DAG Run" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="nyc _traffic data warehouse.jpeg" alt="Data Warehouse" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="nyc _traffic Dashbord.png" alt="Dashboard" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="nyc _traffic DAG Run.png" alt="DAG Run" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="nyc _traffic data warehouse.jpeg" alt="Data Warehouse" decoding="async"></div>
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -985,13 +873,13 @@
           <!-- Project 05 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="flights/Flight architecure.png" alt="Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="flights/Dashboard(Grafana).png" alt="Grafana Dashboard" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="flights/Flight Data warehouse.png" alt="Data Warehouse" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="flights/dag_run.png" alt="Airflow DAG" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="flights/Dashboard(Grafana).png" alt="Grafana Dashboard" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="flights/Flight Data warehouse.png" alt="Data Warehouse" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="flights/dag_run.png" alt="Airflow DAG" decoding="async"></div>
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -1022,7 +910,7 @@
           <!-- Project 06 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="youtubeAPI.png" alt="Architecture" loading="lazy" decoding="async"></div>
@@ -1060,13 +948,13 @@
           <!-- Project 07 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="slide-count"></span></div>
+              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
                 <div class="project-slide"><img class="project-image" src="E-commerce Articture.png" alt="Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="E-commerce dashbord.jpg" alt="Dashboard" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="E-commerce Data Warehouse.png" alt="Data Warehouse" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" src="E-commerce DAG-Run.png" alt="DAG Run" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="E-commerce dashbord.jpg" alt="Dashboard" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="E-commerce Data Warehouse.png" alt="Data Warehouse" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="E-commerce DAG-Run.png" alt="DAG Run" decoding="async"></div>
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -1168,7 +1056,7 @@
               <div class="cert-meta">Microsoft — NOV 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://learn.microsoft.com/api/credentials/share/en-us/ahmedrefatabdelmoaty-2457/E5780D0AAE19879B?sharingId=9CFD8C03A0B2ABEF" target="_blank" aria-label="Open certificate">
-              <img src="cert/dp-600.png" alt="dp600" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/dp-600.png" alt="dp600" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1178,7 +1066,7 @@
               <div class="cert-meta">Microsoft — Sep 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://learn.microsoft.com/api/credentials/share/en-us/ahmedrefatabdelmoaty-2457/2E5548A8B0C4E020?sharingId=9CFD8C03A0B2ABEF" target="_blank" aria-label="Open certificate">
-              <img src="cert/dp750.png" alt="dp750" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/dp750.png" alt="dp750" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1188,7 +1076,7 @@
               <div class="cert-meta">Microsoft — Aug 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://learn.microsoft.com/en-us/users/ahmedrefatabdelmoaty-2457/credentials/6df825f6f5e35707" target="_blank" aria-label="Open certificate">
-              <img src="cert/dp700.png" alt="dp700" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/dp700.png" alt="dp700" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1198,7 +1086,7 @@
               <div class="cert-meta">National Telecommunication Institute (NTI) — Mar 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://drive.google.com/file/d/1iEqizv1-QSj5R-ksJLrGRIT5jGwY9wFa/view?usp=sharing" target="_blank" aria-label="Open certificate">
-              <img src="cert/NTI.jpg" alt="Cloud Services Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/NTI.jpg" alt="Cloud Services Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1208,7 +1096,7 @@
               <div class="cert-meta">Digital Egypt Pioneers Initiative - DEPI — jul 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://drive.google.com/file/d/1iW-NdtYInyww2dTvoQw8hMVeJZWfmejL/view?usp=sharing" target="_blank" aria-label="Open certificate">
-              <img src="cert/depi.png" alt="depi Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/depi.png" alt="depi Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1218,7 +1106,7 @@
               <div class="cert-meta">Digital Egypt Pioneers Initiative - DEPI — jul 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://drive.google.com/file/d/1v8wxktyWMyR5InxwdWvVtnTbZo0ptLmE/view?usp=sharing" target="_blank" aria-label="Open certificate">
-              <img src="cert/depi(english).png" alt="business englsih" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/depi(english).png" alt="business englsih" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1228,7 +1116,7 @@
               <div class="cert-meta">Udemy — Jan 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-789ca620-1ef6-4291-97fc-ddb95f99db78.pdf" target="_blank" aria-label="Open certificate">
-              <img src="cert/linux.jpg" alt="Linux & Docker Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/linux.jpg" alt="Linux & Docker Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1238,7 +1126,7 @@
               <div class="cert-meta">Udemy — Dec 2025</div>
             </div>
             <a class="cert-thumbnail" href="https://www.udemy.com/certificate/UC-3f4b9f96-8d3e-45af-ae3b-5420f0807ba9/" target="_blank" aria-label="Open certificate">
-              <img src="cert/power_bi.jpg" alt="Power BI Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/power_bi.jpg" alt="Power BI Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1248,7 +1136,7 @@
               <div class="cert-meta">MongoDB — Sep 2025</div>
             </div>
             <a class="cert-thumbnail" href="https://drive.google.com/file/d/1G_ZNLa4IxgW35Q4Zy2HW4pYs7hCLI2W5/view?usp=drive_link" target="_blank" aria-label="Open certificate">
-              <img src="cert/mongodb.jpg" alt="MongoDB Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/mongodb.jpg" alt="MongoDB Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1258,7 +1146,7 @@
               <div class="cert-meta">AWS — Apr 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://www.credly.com/badges/c6fd4694-73c3-4584-b362-8a1754933536" target="_blank" aria-label="Open certificate">
-              <img src="cert/AWS_Architecting.jpg" alt="AWS Solutions Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/AWS_Architecting.jpg" alt="AWS Solutions Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1268,7 +1156,7 @@
               <div class="cert-meta">AWS — Apr 2026</div>
             </div>
             <a class="cert-thumbnail" href="https://www.credly.com/badges/d93f127a-0956-4fd9-be26-3b7a5c7e1155" target="_blank" aria-label="Open certificate">
-              <img src="cert/AWS_Foundations.jpg" alt="AWS Foundations Certificate" loading="lazy" /><span class="cert-link-arrow">↗</span>
+              <img src="cert/AWS_Foundations.jpg" alt="AWS Foundations Certificate" loading="lazy" decoding="async" /><span class="cert-link-arrow">↗</span>
             </a>
           </div>
 
@@ -1323,10 +1211,11 @@
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
 
-    /* === Active Nav Link + Scroll Progress Bar === */
+    /* === Active Nav Link + Scroll Progress (مع throttle بـ requestAnimationFrame) === */
     const sections = document.querySelectorAll('main section[id]');
     const navAnchors = document.querySelectorAll('.nav-links a');
     const scrollBar = document.getElementById('scrollBar');
+    let ticking = false;
 
     function onScroll() {
       let current = 'home';
@@ -1335,12 +1224,16 @@
         if (window.scrollY >= top && window.scrollY < top + section.offsetHeight) current = section.id;
       });
       navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-      scrollBar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+      const max = document.body.scrollHeight - window.innerHeight;
+      scrollBar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+      ticking = false;
     }
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
     window.addEventListener('load', onScroll);
 
-    /* === Number Counter (عدّاد الأرقام) === */
+    /* === Number Counter === */
     function countUp(el) {
       const target = +el.dataset.count, suffix = el.dataset.suffix || '';
       let value = 0;
@@ -1365,9 +1258,7 @@
 
     const fadeItems = document.querySelectorAll('.fade-up');
     fadeItems.forEach(item => fadeObserver.observe(item));
-
-    // Safety net: لو الـ observer ماشتغلش، نظهر كل حاجة بعد ثواني
-    setTimeout(() => fadeItems.forEach(item => item.classList.add('show')), 3000);
+    setTimeout(() => fadeItems.forEach(item => item.classList.add('show')), 3000);   // Safety net
 
     /* === Typewriter Effect === */
     const typedText = document.getElementById('typedText');
@@ -1391,6 +1282,9 @@
     const track = document.getElementById('marqueeTrack');
     track.innerHTML += track.innerHTML;
 
+    /* === تحميل لوجوهات الأدوات بعد ما الصفحة تخلص (عشان السرعة) === */
+    window.addEventListener('load', () => document.body.classList.add('icons-on'));
+
     /* === Theme Toggle (Dark / Light) === */
     const themeToggles = document.querySelectorAll('.theme-toggle');
     const themeLabels = document.querySelectorAll('.theme-label');
@@ -1401,46 +1295,110 @@
       themeLabels.forEach(l => l.textContent = isLight ? 'Light' : 'Dark');
       try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) {}
     }
-
     let savedTheme = 'dark';
     try { savedTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
     applyTheme(savedTheme);
-
     themeToggles.forEach(btn => btn.addEventListener('click', () => {
       applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
     }));
 
-    /* === Cursor Glow + Card Spotlight (تأثير الماوس) === */
-    const glow = document.getElementById('cursorGlow');
-    window.addEventListener('mousemove', (e) => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
+    /* =========================================================
+       LIGHTBOX: عرض الصورة فول سكرين
+       - كليك على الصورة أو زرار ⤢  = فتح
+       - كليك على الصورة جوه الـ Lightbox = Zoom
+       - Esc / كليك برّه / زرار ✕ = قفل  |  ← → أو سحب = التنقل
+       ========================================================= */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbStage = document.getElementById('lbStage');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbAlt = document.getElementById('lbAlt');
+    const lbCount = document.getElementById('lbCount');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    let lbList = [], lbIndex = 0, lbName = '';
+
+    const srcOf = (img) => img.getAttribute('src') || img.dataset.src;
+
+    function showLB() {
+      const img = lbList[lbIndex];
+      lbImg.classList.remove('zoom');
+      lbImg.style.transformOrigin = '50% 50%';
+      lbImg.src = srcOf(img);
+      lbImg.alt = img.alt;
+      lbTitle.textContent = lbName;
+      lbAlt.textContent = img.alt;
+      lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+      const many = lbList.length > 1;
+      lbPrev.style.display = lbNext.style.display = many ? '' : 'none';
+    }
+    function openLB(slider, i) {
+      lbList = Array.from(slider.querySelectorAll('.project-image'));
+      lbName = slider.closest('.project-card').querySelector('.project-title').textContent;
+      lbIndex = i;
+      showLB();
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+    }
+    function closeLB() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      lbImg.removeAttribute('src');
+    }
+    function stepLB(d) { lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLB(); }
+
+    document.getElementById('lbClose').addEventListener('click', closeLB);
+    lbPrev.addEventListener('click', () => stepLB(-1));
+    lbNext.addEventListener('click', () => stepLB(1));
+    lbStage.addEventListener('click', (e) => { if (e.target === lbStage) closeLB(); });
+
+    // Zoom: كليك يكبّر على مكان الكليك، وتحريك الماوس بيحرك الصورة
+    lbImg.addEventListener('click', (e) => {
+      const r = lbImg.getBoundingClientRect();
+      if (!lbImg.classList.contains('zoom')) {
+        lbImg.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+      }
+      lbImg.classList.toggle('zoom');
+    });
+    lbImg.addEventListener('mousemove', (e) => {
+      if (!lbImg.classList.contains('zoom')) return;
+      const r = lbImg.getBoundingClientRect();
+      lbImg.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
     });
 
-    document.querySelectorAll('.glass').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowRight') stepLB(1);
+      if (e.key === 'ArrowLeft') stepLB(-1);
+    });
+
+    // سحب بالصباع جوه الـ Lightbox
+    let lbX = null;
+    lbStage.addEventListener('touchstart', e => lbX = e.touches[0].clientX, { passive: true });
+    lbStage.addEventListener('touchend', e => {
+      if (lbX === null || lbList.length < 2 || lbImg.classList.contains('zoom')) { lbX = null; return; }
+      const diff = e.changedTouches[0].clientX - lbX;
+      if (Math.abs(diff) > 50) stepLB(diff < 0 ? 1 : -1);
+      lbX = null;
+    });
+
+    /* =========================================================
+       Project Sliders (أسهم + نقط + عدّاد + سحب + تحميل كسول للصور)
+       ========================================================= */
+    // الصور اللي مكتوب لها data-src بتتحمل لما السلايدر يقرب من الشاشة
+    function loadSlides(slider) {
+      slider.querySelectorAll('img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
       });
-    });
+    }
+    const sliderObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { loadSlides(e.target); sliderObserver.unobserve(e.target); } });
+    }, { rootMargin: '300px' });
 
-    /* === Hero Photo 3D Tilt (ميلان خفيف مع حركة الماوس) === */
-    const heroSection = document.getElementById('home');
-    const heroPhoto = document.getElementById('heroPhoto');
-    heroSection.addEventListener('mousemove', (e) => {
-      const r = heroPhoto.getBoundingClientRect();
-      const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-      const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-      heroPhoto.style.setProperty('--ry', (x * 14) + 'deg');
-      heroPhoto.style.setProperty('--rx', (-y * 14) + 'deg');
-    });
-    heroSection.addEventListener('mouseleave', () => {
-      heroPhoto.style.setProperty('--ry', '0deg');
-      heroPhoto.style.setProperty('--rx', '0deg');
-    });
-
-    /* === Project Sliders (أسهم + نقط + عدّاد + سحب بالصباع) === */
     document.querySelectorAll('[data-slider]').forEach((slider) => {
       const wrapper = slider.querySelector('.project-slides');
       const slides = slider.querySelectorAll('.project-slide');
@@ -1448,35 +1406,41 @@
       const nextBtn = slider.querySelector('.next');
       const dotsBox = slider.querySelector('.slider-dots');
       const counter = slider.querySelector('.slide-count');
+      const expandBtn = slider.querySelector('.expand-btn');
       let index = 0, startX = null;
+
+      sliderObserver.observe(slider);
 
       // بناء النقط
       slides.forEach((_, i) => {
         const dot = document.createElement('button');
         dot.classList.add('slider-dot');
-        dot.addEventListener('click', () => { index = i; update(); });
+        dot.addEventListener('click', () => { loadSlides(slider); index = i; update(); });
         dotsBox.appendChild(dot);
       });
       const dots = dotsBox.querySelectorAll('.slider-dot');
 
       function update() {
-        wrapper.style.transform = `translateX(-${index * 100}%)`;
+        wrapper.style.transform = 'translateX(-' + (index * 100) + '%)';
         dots.forEach((d, i) => d.classList.toggle('active', i === index));
-        counter.textContent = `${index + 1} / ${slides.length}`;
+        counter.textContent = (index + 1) + ' / ' + slides.length;
       }
 
-      // لو صورة واحدة بس نخفي الأسهم والنقط
       if (slides.length <= 1) {
         prevBtn.style.display = 'none';
         nextBtn.style.display = 'none';
         dotsBox.style.display = 'none';
       }
 
-      nextBtn.addEventListener('click', () => { index = (index + 1) % slides.length; update(); });
-      prevBtn.addEventListener('click', () => { index = (index - 1 + slides.length) % slides.length; update(); });
+      nextBtn.addEventListener('click', () => { loadSlides(slider); index = (index + 1) % slides.length; update(); });
+      prevBtn.addEventListener('click', () => { loadSlides(slider); index = (index - 1 + slides.length) % slides.length; update(); });
+
+      // فتح الصورة فول سكرين (كليك على الصورة أو على زرار ⤢)
+      slides.forEach((slide, i) => slide.querySelector('img').addEventListener('click', () => openLB(slider, i)));
+      expandBtn.addEventListener('click', () => openLB(slider, index));
 
       // سحب بالصباع على الموبايل
-      slider.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+      slider.addEventListener('touchstart', e => { loadSlides(slider); startX = e.touches[0].clientX; }, { passive: true });
       slider.addEventListener('touchend', e => {
         if (startX === null) return;
         const diff = e.changedTouches[0].clientX - startX;
