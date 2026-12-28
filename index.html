@@ -907,13 +907,20 @@
             </div>
           </article>
 
+
+
           <!-- Project 06 -->
           <article class="project-card glass fade-up">
             <div class="project-slider" data-slider>
               <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
               <button class="slider-btn prev" type="button">&#10094;</button>
               <div class="project-slides">
-                <div class="project-slide"><img class="project-image" src="youtubeAPI.png" alt="Architecture" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" src="ssis/SSIS ETL Data Warehouse Flowchart.png" alt="Architecture" loading="lazy" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="ssis/master_package.png" alt="Master Package Control Flow" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="ssis/data staging_package.png" alt="data staging" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="ssis/dim_customer_package.png" alt="dim_customer" decoding="async"></div>
+                <div class="project-slide"><img class="project-image" data-src="ssis/fact_sales_package.png" alt="fact_sales" decoding="async"></div>
+
               </div>
               <button class="slider-btn next" type="button">&#10095;</button>
               <div class="slider-dots"></div>
@@ -921,63 +928,29 @@
 
             <div class="project-body">
               <div class="project-index grad-text">06</div>
-              <h3 class="project-title">Youtube Data Pipeline</h3>
-              <div class="project-subtitle">End-to-End Data Engineering | API → PostgreSQL</div>
+              <h3 class="project-title">SSIS Sales Data Warehouse</h3>
+              <div class="project-subtitle">End-to-End ETL &amp; Dimensional Modeling</div>
               <p class="project-text">
-                Built a fully automated data pipeline that ingests video and comment data
-                from the YouTube Data API v3 across multiple channels, transforms it into
-                analysis-ready records, and loads it into a PostgreSQL database.
-                The pipeline follows a clean OOP design with four independent components —
-                APIClient, DataFetcher, DataTransformer, and DataLoader — each with a single
-                responsibility. Raw API responses are saved to a local landing zone before
-                any transformation. Analytical SQL queries uncover top-performing videos,
-                channel engagement rates, and like-to-view ratios across 160 videos and
-                3,000+ comments.
+                Built a modular ETL solution with SSIS and SQL Server that processes 102K sales records from CSV into a data warehouse.
+                The staging package converts data types, redirects invalid and incomplete records to an error table, and removes 2,000 duplicates, producing 98.5K clean rows.
+                Separate packages load the customer dimension using SCD Type 1 and incrementally load the sales fact table, so reruns insert no duplicates.
+                A master package orchestrates the execution order with SSIS Checkpoints for recovery.
               </p>
               <div class="project-tags">
-                <span>Python</span><span>OOP</span><span>YouTube API v3</span>
-                <span>PostgreSQL</span><span>Docker</span><span>REST API</span>
-                <span>ETL</span><span>SQL</span>
+                <span>SSIS</span><span>SQL Server</span><span>T-SQL</span>
+                <span>Visual Studio</span><span>Dimensional Modeling</span><span>SCD Type 1</span>
+                <span>Incremental Load</span><span>Error Handling</span><span>Checkpoints</span>
               </div>
-              <a class="project-status" href="https://github.com/AhmedRefat1412/youtube-data-pipeline" target="_blank">
+              <a class="project-status" href="https://github.com/AhmedRefat1412/SSIS-End-to-End-ETL-Data-Warehouse" target="_blank">
                 <svg class="ico"><use href="#i-github"/></svg><span>View on GitHub</span><span class="repo-arrow">→</span>
               </a>
             </div>
           </article>
+             
 
-          <!-- Project 07 -->
-          <article class="project-card glass fade-up">
-            <div class="project-slider" data-slider>
-              <div class="slider-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="chrome-right"><span class="slide-count"></span><button class="expand-btn" type="button" aria-label="View full screen">⤢</button></span></div>
-              <button class="slider-btn prev" type="button">&#10094;</button>
-              <div class="project-slides">
-                <div class="project-slide"><img class="project-image" src="E-commerce Articture.png" alt="Architecture" loading="lazy" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" data-src="E-commerce dashbord.jpg" alt="Dashboard" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" data-src="E-commerce Data Warehouse.png" alt="Data Warehouse" decoding="async"></div>
-                <div class="project-slide"><img class="project-image" data-src="E-commerce DAG-Run.png" alt="DAG Run" decoding="async"></div>
-              </div>
-              <button class="slider-btn next" type="button">&#10095;</button>
-              <div class="slider-dots"></div>
-            </div>
+         
 
-            <div class="project-body">
-              <div class="project-index grad-text">07</div>
-              <h3 class="project-title">E-commerce Data Engineering Pipeline</h3>
-              <div class="project-subtitle">End-to-End Batch Pipeline</div>
-              <p class="project-text">
-                This pipeline is an end-to-end system that extracts data from MongoDB and CSV files,
-                processes it using Airflow and PySpark, and stores it in PostgreSQL using a star schema.
-                It runs in a Dockerized environment for scalability and easy deployment.
-              </p>
-              <div class="project-tags">
-                <span>MongoDB</span><span>PySpark</span><span>PostgreSQL</span>
-                <span>Power BI</span><span>Airflow</span><span>Docker</span>
-              </div>
-              <a class="project-status" href="https://github.com/AhmedRefat1412/ecommerce-data-pipeline" target="_blank">
-                <svg class="ico"><use href="#i-github"/></svg><span>View on GitHub</span><span class="repo-arrow">→</span>
-              </a>
-            </div>
-          </article>
+           
 
         </div>
       </div>
